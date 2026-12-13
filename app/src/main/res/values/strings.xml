@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Medicare</string>
+    <string name="safety_banner_text">Follow your doctor\'s instructions if they differ from this guide.</string>
+    <string name="medication_warning_text">Confirm with your doctor before changing any medicine.</string>
+    <string name="privacy_consent_note">Privacy first: Your appointment and health profile records are stored securely on your account for hospital care coordination.</string>
+    <string name="ai_firebase_notice">General health assistant mode: AI provides general guidance only and does not replace a qualified doctor.</string>
+    <string name="role_patient_title">I\'m a Patient</string>
+    <string name="role_patient_subtitle">Health profile, smart booking, visit preparation &amp; reports</string>
+    <string name="role_staff_title">I\'m Hospital Staff</string>
+    <string name="role_staff_subtitle">Care coordination, patient readiness, appointments &amp; clinical rules</string>
+</resources>

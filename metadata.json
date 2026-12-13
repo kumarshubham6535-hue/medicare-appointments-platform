@@ -1,0 +1,8 @@
+{
+  "name": "Remix PreVisit",
+  "description": "Personalized pre-appointment preparation assistant for hospital patients, nurses, and clinicians.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

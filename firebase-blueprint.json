@@ -1,0 +1,303 @@
+{
+  "entities": {
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Patient pre-visit appointment record with clinical profile, booking status, slot link, checklist completion, uploaded documents, follow-up, and reschedule state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner UID" },
+        "accessCode": { "type": "string", "description": "Short unique patient link/QR code" },
+        "patientCode": { "type": "string", "description": "Hospital Patient ID code" },
+        "patientName": { "type": "string", "description": "Patient full name" },
+        "patientAge": { "type": "integer", "description": "Patient age in years" },
+        "patientGender": { "type": "string", "description": "Patient gender" },
+        "patientDob": { "type": "string", "description": "Date of birth (YYYY-MM-DD) for patient verification" },
+        "patientPhone": { "type": "string", "description": "Phone number for patient verification" },
+        "language": { "type": "string", "enum": ["ENGLISH", "HINDI", "KANNADA"] },
+        "procedureId": { "type": "string", "description": "Procedure rule identifier" },
+        "procedureName": { "type": "string", "description": "Human-readable procedure name" },
+        "testCodes": { "type": "array", "description": "Optional list of selected LabTestDefinition codes for this visit" },
+        "appointmentEpochMs": { "type": "integer", "description": "Scheduled procedure epoch timestamp in milliseconds" },
+        "department": { "type": "string", "description": "Hospital department" },
+        "doctorName": { "type": "string", "description": "Attending clinician name" },
+        "hospitalName": { "type": "string", "description": "Hospital or diagnostic centre name" },
+        "location": { "type": "string", "description": "Building, floor, or suite location" },
+        "bookingStatus": { "type": "string", "enum": ["PENDING", "CONFIRMED", "COMPLETED", "CANCELLED", "RESCHEDULED"] },
+        "slotId": { "type": "string", "description": "Linked appointment_slots document ID" },
+        "notes": { "type": "string", "description": "Additional patient booking notes" },
+        "reportStatus": { "type": "string", "enum": ["PENDING", "PROCESSING", "AVAILABLE", "REVIEWED"] },
+        "followUpDateText": { "type": "string", "description": "Recommended follow-up date and time text" },
+        "followUpInstructions": { "type": "string", "description": "Authorized doctor follow-up instructions" },
+        "doctorNotes": { "type": "string", "description": "Authorized doctor clinical notes" },
+        "medications": { "type": "array", "description": "Current patient medications" },
+        "conditions": { "type": "array", "description": "Existing medical conditions" },
+        "allergies": { "type": "string", "description": "Known allergies" },
+        "pregnantStatus": { "type": "string", "enum": ["NO", "YES", "NOT_APPLICABLE"] },
+        "mobilityNeeds": { "type": "string", "description": "Accessibility or mobility requirements" },
+        "portalOpened": { "type": "boolean", "description": "Whether patient has opened their prep guide" },
+        "completedItemIds": { "type": "array", "description": "Checklist item IDs ticked by the patient" },
+        "uploadedDocuments": { "type": "array", "description": "Uploaded document records (itemId|name|timestamp)" },
+        "rescheduleRequested": { "type": "boolean", "description": "Whether patient flagged inability to follow prep or requested reschedule" },
+        "rescheduleReason": { "type": "string", "description": "Reason provided by patient" },
+        "reschedulePreferredSlot": { "type": "string", "description": "Preferred new appointment slot" },
+        "remindersSentCount": { "type": "integer", "description": "Count of simulated staff reminders sent" },
+        "lastReminderNote": { "type": "string", "description": "Summary of most recent simulated reminder" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "userId", "accessCode", "patientName", "patientAge", "patientDob", "patientPhone",
+        "language", "procedureId", "procedureName", "appointmentEpochMs", "department",
+        "doctorName", "medications", "conditions", "allergies", "pregnantStatus",
+        "mobilityNeeds", "portalOpened", "completedItemIds", "uploadedDocuments",
+        "rescheduleRequested", "rescheduleReason", "reschedulePreferredSlot",
+        "remindersSentCount", "lastReminderNote", "createdAt", "updatedAt"
+      ]
+    },
+    "PatientProfile": {
+      "title": "PatientProfile",
+      "description": "Authenticated patient's personal details, medical history, notification preferences, and staff-authored doctor notes.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "patientCode": { "type": "string" },
+        "fullName": { "type": "string" },
+        "photoUri": { "type": "string" },
+        "dateOfBirth": { "type": "string" },
+        "gender": { "type": "string" },
+        "mobileNumber": { "type": "string" },
+        "email": { "type": "string" },
+        "residentialAddress": { "type": "string" },
+        "emergencyContactName": { "type": "string" },
+        "emergencyContactNumber": { "type": "string" },
+        "heightCm": { "type": "number" },
+        "weightKg": { "type": "number" },
+        "specialCareNeeds": { "type": "string" },
+        "bloodGroup": { "type": "string" },
+        "knownAllergies": { "type": "string" },
+        "existingConditions": { "type": "array" },
+        "currentMedications": { "type": "array" },
+        "previousSurgeries": { "type": "string" },
+        "medicalHistory": { "type": "string" },
+        "familyMedicalHistory": { "type": "string" },
+        "preferredLanguage": { "type": "string" },
+        "preferredDoctor": { "type": "string" },
+        "hospitalName": { "type": "string" },
+        "lastVisitText": { "type": "string" },
+        "doctorNotes": { "type": "string" },
+        "notifyInApp": { "type": "boolean" },
+        "notifyPush": { "type": "boolean" },
+        "notifySms": { "type": "boolean" },
+        "notifyEmail": { "type": "boolean" },
+        "lastUpdatedEpochMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "fullName", "photoUri", "dateOfBirth", "gender", "mobileNumber", "email",
+        "residentialAddress", "emergencyContactName", "emergencyContactNumber", "bloodGroup",
+        "knownAllergies", "existingConditions", "currentMedications", "previousSurgeries",
+        "medicalHistory", "familyMedicalHistory", "doctorNotes", "notifyInApp", "notifyPush",
+        "notifySms", "notifyEmail", "lastUpdatedEpochMs", "createdAt", "updatedAt"
+      ]
+    },
+    "MedicalReport": {
+      "title": "MedicalReport",
+      "description": "Uploaded or hospital-published patient test report metadata and review status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "appointmentId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "fileName": { "type": "string" },
+        "mimeType": { "type": "string" },
+        "fileUri": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "PROCESSING", "AVAILABLE", "REVIEWED"] },
+        "uploadedBy": { "type": "string" },
+        "uploadedEpochMs": { "type": "integer" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "appointmentId", "title", "category", "fileName", "mimeType", "fileUri",
+        "status", "uploadedBy", "uploadedEpochMs", "notes", "createdAt", "updatedAt"
+      ]
+    },
+    "AppointmentSlot": {
+      "title": "AppointmentSlot",
+      "description": "Bookable appointment time slot managed by hospital staff with double-booking prevention flag.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "hospitalName": { "type": "string" },
+        "department": { "type": "string" },
+        "doctorId": { "type": "string" },
+        "doctorName": { "type": "string" },
+        "location": { "type": "string" },
+        "slotEpochMs": { "type": "integer" },
+        "dateLabel": { "type": "string" },
+        "timeLabel": { "type": "string" },
+        "booked": { "type": "boolean" },
+        "bookedAppointmentId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "hospitalName", "department", "doctorId", "doctorName", "location",
+        "slotEpochMs", "dateLabel", "timeLabel", "booked", "bookedAppointmentId",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "HospitalDoctor": {
+      "title": "HospitalDoctor",
+      "description": "Clinician directory entry managed by hospital administrators.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "qualification": { "type": "string" },
+        "department": { "type": "string" },
+        "specialty": { "type": "string" },
+        "experienceYears": { "type": "integer" },
+        "hospitalName": { "type": "string" },
+        "roomLocation": { "type": "string" },
+        "availableDays": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "fullName", "department", "specialty", "hospitalName",
+        "roomLocation", "availableDays", "active", "createdAt", "updatedAt"
+      ]
+    },
+    "NotificationTemplate": {
+      "title": "NotificationTemplate",
+      "description": "Configurable reminder stage template for patient appointment notifications.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "stageKey": { "type": "string", "enum": ["ON_BOOKING", "PRE_24_48H", "NIGHT_BEFORE", "PRE_2_3H", "FOLLOW_UP"] },
+        "title": { "type": "string" },
+        "bodyTemplate": { "type": "string" },
+        "hoursBefore": { "type": "integer" },
+        "enabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "stageKey", "title", "bodyTemplate", "hoursBefore",
+        "enabled", "createdAt", "updatedAt"
+      ]
+    },
+    "ProcedureRule": {
+      "title": "ProcedureRule",
+      "description": "Clinician-editable deterministic preparation rule for a hospital procedure.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner clinician/coordinator UID" },
+        "procedureCode": { "type": "string", "description": "Unique procedure code" },
+        "procedureName": { "type": "string", "description": "Procedure display title" },
+        "department": { "type": "string", "description": "Clinical department" },
+        "fastingNoFoodHours": { "type": "integer", "description": "Hours before procedure to stop solid food" },
+        "fastingWaterUntilHours": { "type": "integer", "description": "Hours before procedure clear water is allowed" },
+        "fastingNote": { "type": "string", "description": "Additional fasting instructions" },
+        "requiredLabs": { "type": "array", "description": "Structured list of lab requirements" },
+        "medicationRules": { "type": "array", "description": "Structured list of conditional medication adjustments" },
+        "requiredDocuments": { "type": "array", "description": "List of documents patient must bring" },
+        "logistics": { "type": "array", "description": "List of arrival and day-of logistics instructions" },
+        "arriveEarlyMinutes": { "type": "integer", "description": "Minutes early patient must arrive" },
+        "escortRequired": { "type": "boolean", "description": "Whether a companion/escort is required" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "userId", "procedureCode", "procedureName", "department",
+        "fastingNoFoodHours", "fastingWaterUntilHours", "fastingNote",
+        "requiredLabs", "medicationRules", "requiredDocuments", "logistics",
+        "arriveEarlyMinutes", "escortRequired", "createdAt", "updatedAt"
+      ]
+    },
+    "LabTestDefinition": {
+      "title": "LabTestDefinition",
+      "description": "Clinician-editable deterministic preparation rule for an individual laboratory test.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner clinician/coordinator UID" },
+        "testCode": { "type": "string", "description": "Unique lab test code (e.g. FBS, HbA1c, THYROID_PROFILE)" },
+        "displayName": { "type": "string", "description": "Human-readable lab test name" },
+        "aliases": { "type": "array", "description": "Alternative names or abbreviations for this test" },
+        "fastingPolicy": { "type": "string", "enum": ["REQUIRED", "NOT_REQUIRED", "PATIENT_DEPENDENT"] },
+        "fastingHours": { "type": "integer", "description": "Required fasting duration in hours when fastingPolicy is REQUIRED" },
+        "waterAllowed": { "type": "boolean", "description": "Whether plain water is allowed during fasting" },
+        "collectionWindow": { "type": "string", "enum": ["ANYTIME", "MORNING_AFTER_WAKE"] },
+        "wakeToDrawMinHours": { "type": "integer", "description": "Minimum hours after waking for MORNING_AFTER_WAKE collection" },
+        "wakeToDrawMaxHours": { "type": "integer", "description": "Maximum hours after waking for MORNING_AFTER_WAKE collection" },
+        "requiresClinicalIndication": { "type": "boolean", "description": "Whether test requires documented clinical indication" },
+        "patientNote": { "type": "string", "description": "Deterministic patient-facing guidance note" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "userId", "testCode", "displayName", "aliases", "fastingPolicy",
+        "fastingHours", "waterAllowed", "collectionWindow",
+        "wakeToDrawMinHours", "wakeToDrawMaxHours", "requiresClinicalIndication",
+        "patientNote", "createdAt", "updatedAt"
+      ]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable clinician rule change audit log entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner clinician UID" },
+        "actorName": { "type": "string", "description": "Clinician/admin who made the edit" },
+        "procedureCode": { "type": "string", "description": "Affected procedure or lab test code" },
+        "procedureName": { "type": "string", "description": "Affected procedure or lab test name" },
+        "changeSummary": { "type": "string", "description": "Human-readable summary of rule changes" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "actorName", "procedureCode", "procedureName", "changeSummary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Patient appointments, booking statuses, preparation progress, and follow-up records"
+    },
+    "/users/{userId}/patient_profiles/{profileId}": {
+      "schema": { "$ref": "#/entities/PatientProfile" },
+      "description": "Authenticated patient's personal and medical profile"
+    },
+    "/users/{userId}/medical_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/MedicalReport" },
+      "description": "Uploaded or hospital-published patient test reports"
+    },
+    "/users/{userId}/appointment_slots/{slotId}": {
+      "schema": { "$ref": "#/entities/AppointmentSlot" },
+      "description": "Available and booked hospital appointment time slots"
+    },
+    "/users/{userId}/doctors/{doctorId}": {
+      "schema": { "$ref": "#/entities/HospitalDoctor" },
+      "description": "Hospital doctors and department directory"
+    },
+    "/users/{userId}/notification_templates/{templateId}": {
+      "schema": { "$ref": "#/entities/NotificationTemplate" },
+      "description": "Smart reminder stage templates"
+    },
+    "/users/{userId}/procedure_rules/{ruleId}": {
+      "schema": { "$ref": "#/entities/ProcedureRule" },
+      "description": "Clinician-managed deterministic preparation rules per procedure"
+    },
+    "/users/{userId}/lab_tests/{testId}": {
+      "schema": { "$ref": "#/entities/LabTestDefinition" },
+      "description": "Clinician-managed deterministic preparation catalog per lab test"
+    },
+    "/users/{userId}/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable timestamped audit trail of preparation rule edits"
+    }
+  }
+}
